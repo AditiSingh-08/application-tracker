@@ -6,23 +6,35 @@
 <title>Application Tracker</title>
 <style>
 *{box-sizing:border-box}[hidden]{display:none!important}
-body{margin:0;font:16px/1.5 system-ui,sans-serif;background:#f5f6f8;color:#1c2330}
-main{max-width:760px;margin:auto;padding:16px}
-h1{font-size:1.5rem}h2{font-size:1.1rem;margin:0 0 8px}
-.card{background:#fff;border:1px solid #dde1e8;border-radius:10px;padding:16px;margin-bottom:16px}
-label{display:block;font-size:.85rem;margin-top:10px}
-input,select,textarea{width:100%;padding:9px;font:inherit;border:1px solid #c6ccd6;border-radius:6px;background:#fff}
-button{font:inherit;padding:8px 14px;margin:12px 8px 0 0;border:0;border-radius:6px;background:#2455d6;color:#fff;cursor:pointer}
-button.alt{background:#e7eaf1;color:#1c2330}
+body{margin:0;min-height:100vh;font:16px/1.5 "Trebuchet MS",system-ui,sans-serif;color:#17112b;background:#ffe45e radial-gradient(#17112b22 1.5px,transparent 1.5px) 0 0/22px 22px}
+main{max-width:1100px;margin:auto;padding:14px}
+h1{font-size:clamp(1.8rem,7vw,3rem);line-height:1.1;margin:8px 0;text-align:center;color:#fff;background:linear-gradient(100deg,#ff3d81,#7b2ff7,#00a6fb);padding:18px 10px;border:3px solid #17112b;border-radius:18px;box-shadow:6px 6px 0 #17112b;transform:rotate(-1deg)}
+h2{margin:0 0 8px;font-size:1.3rem}
+.card{min-width:0;background:#fff;border:3px solid #17112b;border-radius:18px;box-shadow:6px 6px 0 #17112b;padding:16px;margin:0 6px 20px 0}
+#login{max-width:420px;margin:0 auto}
+#entry{background:#e6fbff}
+label{display:block;font-weight:700;font-size:.9rem;margin-top:10px}
+input,select,textarea{width:100%;min-width:0;padding:11px;font:inherit;color:inherit;background:#fff;border:2px solid #17112b;border-radius:10px}
+input:focus,select:focus,textarea:focus,button:focus-visible{outline:4px solid #00a6fb;outline-offset:1px}
+button{font:inherit;font-weight:700;min-height:44px;max-width:100%;overflow-wrap:anywhere;padding:8px 16px;margin:12px 10px 0 0;color:#17112b;background:#ff8fc0;border:2px solid #17112b;border-radius:99px;box-shadow:3px 3px 0 #17112b;cursor:pointer}
+button:active{transform:translate(3px,3px);box-shadow:none}
+button.alt{background:#b9f55a}
 button:disabled{opacity:.6}
-#msg{color:#a12622;min-height:1.5em;overflow-wrap:anywhere}
-.item{border-top:1px solid #e5e8ee;padding:12px 0;overflow-wrap:anywhere}
-.item small{display:block;color:#5b6475}
+#msg{text-align:center;font-weight:700;color:#8f0f2e;overflow-wrap:anywhere}
+#msg:not(:empty){background:#fff;border:2px solid #17112b;border-radius:10px;padding:8px}
+.item{border:2px solid #17112b;border-left-width:12px;border-radius:12px;padding:12px;margin-top:14px;overflow-wrap:anywhere;background:#fff4c2;border-left-color:#ffb000}
+.item strong{font-size:1.15rem}
+.item small{display:block;font-size:.85rem}
+.item[data-status=Assessment]{background:#f0e5ff;border-left-color:#7b2ff7}
+.item[data-status=Interview]{background:#dff3ff;border-left-color:#00a6fb}
+.item[data-status=Offer]{background:#e4ffd0;border-left-color:#3fbf3f}
+.item[data-status=Rejected]{background:#ffe1ea;border-left-color:#ff3d81}
+@media(min-width:900px){#app{display:grid;grid-template-columns:400px 1fr;gap:18px;align-items:start}}
 </style>
 </head>
 <body>
 <main>
-<h1>Application Tracker</h1>
+<h1>🚀 Application Tracker</h1>
 <p id="msg" role="status"></p>
 
 <form id="login" class="card">
@@ -123,6 +135,7 @@ function render() {
   $('count').textContent = found.length;
   $('list').replaceChildren(...found.map(r => {
     const d = el('div', '', 'item');
+    d.dataset.status = r.status;
     d.append(
       el('strong', r.company),
       el('small', [r.type, r.role, r.status, r.date].filter(Boolean).join(' · ')),
