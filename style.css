@@ -128,3 +128,19 @@ body::before{background:linear-gradient(rgba(3,6,16,.2),rgba(3,6,16,.4)),url(ger
 .toggle,.column,th{background:rgba(6,10,22,.4)}
 tbody tr:nth-child(even){background:rgba(255,255,255,.06)}
 label,.stats span,#empty,.job small,td small,td::before,.toggle button{color:#d3ddec}
+
+/* Company names stand out */
+#list td:first-child strong,.jobhead strong{font-family:"Trebuchet MS",system-ui,sans-serif;font-size:1.3rem;font-weight:800;line-height:1.25;letter-spacing:.02em;color:#ffd84d;text-shadow:0 0 12px rgba(255,200,50,.65),0 2px 3px #000}
+.jobhead strong{font-size:1.2rem}
+.avatar{width:32px;height:32px;box-shadow:0 0 0 2px #ffd84d,0 0 12px rgba(255,216,77,.6)}
+.jobhead{padding:3px 0 0 3px}
+#list td:first-child>.avatar{margin:2px 10px 0 2px}
+@media(min-width:1000px){
+.card{padding:16px}
+th,td{padding-left:6px;padding-right:6px}
+th{letter-spacing:0;font-size:.72rem}
+#list td:first-child{min-width:170px}
+#list td:first-child strong{font-size:1.15rem}
+#list td:nth-child(2),#list td:nth-child(5),#list td:nth-child(6){white-space:nowrap}
+#list td:last-child button{padding:4px 8px;margin-right:4px}
+}
