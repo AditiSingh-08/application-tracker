@@ -118,3 +118,13 @@ header{background:none;text-shadow:0 2px 14px #000}
 .stats button.on{background:rgba(32,62,98,.9)}
 #entry{background:rgba(233,236,241,.93)}
 tbody tr:nth-child(even){background:rgba(35,48,76,.55)}
+
+/* Glass boxes: the picture shows through */
+body::before{background:linear-gradient(rgba(3,6,16,.2),rgba(3,6,16,.4)),url(geralt-universe-2742113.jpg) center/cover no-repeat,linear-gradient(135deg,#3a1208,#0b2b2a 55%,#05070f)}
+.card,.stats button,.job{background:rgba(8,13,28,.42);-webkit-backdrop-filter:blur(5px) saturate(1.3);backdrop-filter:blur(5px) saturate(1.3);border-color:rgba(255,255,255,.22)}
+.stats button.on{background:rgba(40,90,140,.55)}
+#entry{background:rgba(235,238,244,.68)}
+#entry label,#entry h2{color:#08111f}
+.toggle,.column,th{background:rgba(6,10,22,.4)}
+tbody tr:nth-child(even){background:rgba(255,255,255,.06)}
+label,.stats span,#empty,.job small,td small,td::before,.toggle button{color:#d3ddec}
