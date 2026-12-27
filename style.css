@@ -74,3 +74,29 @@ td:last-child{border:1px solid #dbe3ec;white-space:nowrap;width:1%}
 .job select{height:36px;margin:8px 0;font-size:16px}
 .job button{min-height:34px;padding:4px 12px;margin-right:6px;font-size:.82rem}
 @media(min-width:1000px){.stats{grid-template-columns:repeat(6,1fr)}#list td:first-child{min-width:190px}}
+
+/* Dark theme */
+:root{color-scheme:dark}
+body{background:#0b1220;color:#e6edf7}
+header{background:linear-gradient(rgba(3,10,24,.7),#0b1220),url(ocean.svg) center 45%/cover}
+.card,.stats button,.job{background:#131d30;color:#e6edf7;border-color:#26344f;box-shadow:0 8px 24px rgba(0,0,0,.35)}
+label,.stats span,#empty,.job small,td small,td::before,.toggle button{color:#9fb0c8}
+input,select{color:#e6edf7;background:#0d1627;border-color:#34445f}
+button{background:#1f8fc0;border-color:#1f8fc0;color:#04121f}
+button.alt,td button{background:#18253b;color:#7fd3f7;border-color:#34445f}
+.stats button{border-color:#26344f}
+.stats button.on{background:#1c3452;border-color:#4fbbe8}
+.toggle,.column{background:#0d1627}
+.toggle button{background:none;border:0}
+.toggle button.on{background:#22324d;color:#7fd3f7}
+#count{background:#1c3452;color:#7fd3f7}
+#msg{background:#3a1620;color:#ffb4c0}
+table,tr,th,td,td:last-child{border-color:#26344f}
+td{border-bottom-color:#26344f}
+th{background:#1a2942;color:#a9d8f0}
+tbody tr:nth-child(even){background:#172238}
+.tag{background:#3d3010;color:#ffd87a}
+.tag[data-status=Assessment]{background:#2e2150;color:#cdb8ff}
+.tag[data-status=Interview]{background:#0f3450;color:#9fdcff}
+.tag[data-status=Offer]{background:#143a20;color:#9fe8ad}
+.tag[data-status=Rejected]{background:#44182a;color:#ffb0c4}
