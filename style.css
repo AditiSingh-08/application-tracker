@@ -100,3 +100,10 @@ tbody tr:nth-child(even){background:#172238}
 .tag[data-status=Interview]{background:#0f3450;color:#9fdcff}
 .tag[data-status=Offer]{background:#143a20;color:#9fe8ad}
 .tag[data-status=Rejected]{background:#44182a;color:#ffb0c4}
+
+/* Light form on the dark page */
+#entry{color-scheme:light;background:#e9ecf1;color:#13233a;border-color:#cfd6e0}
+#entry label{color:#3f4f66}
+#entry input,#entry select{color:#13233a;background:#fff;border-color:#b9c3d1}
+#entry button{background:#0b6e99;border-color:#0b6e99;color:#fff}
+#entry button.alt{background:#fff;color:#0b6e99;border-color:#b9c3d1}
